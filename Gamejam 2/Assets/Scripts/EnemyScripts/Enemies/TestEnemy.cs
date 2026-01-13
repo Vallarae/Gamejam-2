@@ -1,10 +1,7 @@
-﻿using Interfaces;
-using UnityEngine;
+﻿using EnemyScripts.EnemyBaseScripts;
 
 namespace EnemyScripts.Enemies {
-    public class TestEnemy : MonoBehaviour, IDamageable {
-        public void Damage(int amount) {
-            Destroy(gameObject);
-        }
+    public class TestEnemy : Enemy {
+        
     }
 }

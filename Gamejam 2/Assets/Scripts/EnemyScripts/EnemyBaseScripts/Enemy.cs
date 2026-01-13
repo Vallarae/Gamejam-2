@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 namespace EnemyScripts.EnemyBaseScripts {
+    [RequireComponent(typeof(NavMeshAgent))]
     public abstract class Enemy : MonoBehaviour, IDamageable {
         public int level;
         public string name;
@@ -11,17 +12,17 @@ namespace EnemyScripts.EnemyBaseScripts {
         public int damage;
         public float walkSpeed;
         public float detectionRange;
-
+        
         [Space]
         
         public int increasePerLevel; 
-
+        
         private NavMeshAgent _agent;
         private GameObject _player;
         private int _currentHealth;
-
+        
         private void Awake() {
-            int increaseBy = increasePerLevel * level;
+            int increaseBy = increasePerLevel * (level -1);
             
             health += increaseBy;
             damage += increaseBy;
@@ -39,11 +40,11 @@ namespace EnemyScripts.EnemyBaseScripts {
             
             InvokeRepeating(nameof(UpdatePathfinding), 0.2f, 0.2f);
         }
-
+        
         private void FixedUpdate() {
-            if (health <= 0) Destroy(gameObject);
+            if (_currentHealth <= 0) Destroy(gameObject);
         }
-
+        
         private void UpdatePathfinding() {
             float range = Vector3.Distance(transform.position, _player.transform.position);
 
@@ -57,7 +58,7 @@ namespace EnemyScripts.EnemyBaseScripts {
                     transform.position
             );
         }
-
+        
         public void Damage(int amount) {
             _currentHealth -= amount;
         }
