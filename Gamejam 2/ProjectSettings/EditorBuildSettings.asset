@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Test Open.unity
     guid: e4871604007beb5409615d844226689b
+  - enabled: 1
+    path: Assets/Scenes/END TEST.unity
+    guid: 0ba467264ef0567498c463f18d8a3061
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
