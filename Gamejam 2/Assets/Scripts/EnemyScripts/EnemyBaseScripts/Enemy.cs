@@ -11,6 +11,7 @@ namespace EnemyScripts.EnemyBaseScripts {
         public float hitRange;
         public int damage;
         public float walkSpeed;
+        public float timeIncrease;
         
         [Space]
         
@@ -60,7 +61,10 @@ namespace EnemyScripts.EnemyBaseScripts {
         }
         
         private void FixedUpdate() {
-            if (_currentHealth <= 0) Destroy(gameObject);
+            if (_currentHealth <= 0) {
+                TimerCountdown.Instance.IncreaseTime(timeIncrease);
+                Destroy(gameObject);
+            }
         }
         
         private void UpdatePathfinding() {
