@@ -6,6 +6,7 @@ namespace Player.Controller {
         public float sensitivity;
         public GameObject player;
         public GameObject cameraPivotPoint;
+        public float cameraDistance = 3;
 
         private Vector2 _lookInput;
         private GameObject _camera;
@@ -44,11 +45,13 @@ namespace Player.Controller {
 
             _xRotation -= y;
             _yRotation += x;
+            
+            _xRotation = Mathf.Clamp(_xRotation, -90f, 90f);
 
             _camera.transform.rotation = Quaternion.Euler(_xRotation, _yRotation, 0);
             player.transform.rotation = Quaternion.Euler(0, _yRotation, 0);
             
-            _camera.transform.position = cameraPivotPoint.transform.position - _camera.transform.forward * 3;
+            _camera.transform.position = cameraPivotPoint.transform.position - _camera.transform.forward * cameraDistance;
         }
         
         #endregion
