@@ -13,6 +13,7 @@ namespace EnemyScripts.EnemyBaseScripts {
         public int damage;
         public float walkSpeed;
         public float timeIncrease;
+        public int enemyXp;
         
         [Space]
         
@@ -45,7 +46,6 @@ namespace EnemyScripts.EnemyBaseScripts {
             health += increaseBy;
             damage += increaseBy;
             walkSpeed += increaseBy;
-            hitRange += increaseBy / 3f;
 
             _currentHealth = health;
         }
@@ -68,8 +68,11 @@ namespace EnemyScripts.EnemyBaseScripts {
             if (_currentHealth <= 0) {
                 TimerCountdown.Instance.IncreaseTime(timeIncrease);
                 int chance = Random.Range(1, 100); 
-                if (chance > 50 )
-                {
+                EXPBar expBar = _player.GetComponent<EXPBar>();
+                
+                expBar.AddXP(enemyXp);
+                
+                if (chance > 50 ) {
                     Instantiate(healDrop, transform.position, Quaternion.identity);
                 }
                 Destroy(gameObject);
