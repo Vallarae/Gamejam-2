@@ -7,8 +7,6 @@ public class PlayerHealth : MonoBehaviour {
     public float maxHealth = 20;
     public float playerHealth;
 
-    public bool playerDead = false;
-
     public Slider playerHealthBar;
     
     public float invincibilityDuration = 0.25f;
@@ -18,7 +16,7 @@ public class PlayerHealth : MonoBehaviour {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start() {
         playerHealth = maxHealth;
-        playerDead = false;
+       
     }
 
     // Update is called once per frame
