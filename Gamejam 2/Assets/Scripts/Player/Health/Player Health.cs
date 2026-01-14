@@ -45,4 +45,10 @@ public class PlayerHealth : MonoBehaviour {
         
         _invincibilityTime = invincibilityDuration;
     }
+
+    public void Heal(int amount)
+    {
+        if (_invincibilityTime > 0) return;
+        playerHealth += amount;
+    }
 }
