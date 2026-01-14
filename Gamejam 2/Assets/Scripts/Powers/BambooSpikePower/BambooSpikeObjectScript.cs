@@ -51,7 +51,6 @@ namespace Powers.BambooSpikePower {
             if (ReferenceEquals(otherObject, owner)) return;
             
             damageable.Damage(spikeDamage);
-            Destroy(gameObject);
         }
 
         public void SetOwner(GameObject owner) {
