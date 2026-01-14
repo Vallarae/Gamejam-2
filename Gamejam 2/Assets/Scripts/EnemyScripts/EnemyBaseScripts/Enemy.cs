@@ -1,6 +1,7 @@
 ﻿using Interfaces;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.VFX;
 
 namespace EnemyScripts.EnemyBaseScripts {
     [RequireComponent(typeof(NavMeshAgent))]
@@ -28,6 +29,9 @@ namespace EnemyScripts.EnemyBaseScripts {
         private int _currentHealth;
 
         private float _attackCooldown;
+
+
+        public GameObject healDrop;
 
         private void OnDrawGizmos() {
             Gizmos.color = Color.red;
@@ -63,6 +67,11 @@ namespace EnemyScripts.EnemyBaseScripts {
         private void FixedUpdate() {
             if (_currentHealth <= 0) {
                 TimerCountdown.Instance.IncreaseTime(timeIncrease);
+                int chance = Random.Range(1, 100); 
+                if (chance > 50 )
+                {
+                    Instantiate(healDrop, transform.position, Quaternion.identity);
+                }
                 Destroy(gameObject);
             }
         }
