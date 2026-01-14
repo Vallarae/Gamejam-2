@@ -1,20 +1,40 @@
 ﻿using System.Collections.Generic;
+using System.Threading;
 using Interfaces;
+using Powers.BambooSpikePower;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Player.Controller {
     public class PlayerPower : MonoBehaviour {
 
         public List<PowerUIObject> uiObjects;
         
-        [SerializeField] private List<IPower> _powers;
-        [SerializeField] private List<float> _cooldowns;
+        [SerializeField] private IPower[] _powers;
+        [SerializeField] private float[] _cooldowns;
 
+        private void Start() {
+            _powers = new IPower[4];
+            _cooldowns = new float[4];
+            
+            BambooSpikePowerScript bambooScript = gameObject.AddComponent<BambooSpikePowerScript>();
+            
+            AddPower(bambooScript);
+            
+            for (int i = 0; i < 4; i++) {
+                _cooldowns[i] = 0f;
+            }
+            
+            for (int i = 0; i < 3; i++) {
+                _powers[i] = null;
+            }
+        }
+        
         private void Update() {
             int i;
 
-            for (i = 0; i < _powers.Count; i++) {
+            for (i = 0; i < _powers.Length; i++) {
                 _cooldowns[i] += Time.deltaTime;
             }
             
@@ -25,19 +45,50 @@ namespace Player.Controller {
                     continue;
                 }
                 
-                uiObject.powerNameText.text = _powers[i].name;
-                float remainingTime = _powers[i].cooldown - _cooldowns[i];
+                uiObject.powerNameText.text = _powers[i].name();
+                float remainingTime = _powers[i].cooldown() - _cooldowns[i];
                 int newRemainingTime = Mathf.RoundToInt(remainingTime);
                 uiObject.powerCooldownText.text = remainingTime > 0 ? newRemainingTime.ToString() : "Ready!";
                 
                 i++;
             }
         }
+        
+        #region Input Methods
+
+        public void OnAbilityOne(InputAction.CallbackContext cc) {
+            if (cc.started) ExecuteAbility(0);
+        }
+        
+        public void OnAbilityTwo(InputAction.CallbackContext cc) {
+            if (cc.started) ExecuteAbility(1);
+        }
+        
+        public void OnAbilityThree(InputAction.CallbackContext cc) {
+            if (cc.started) ExecuteAbility(2);
+        }
+        
+        public void OnAbilityFour(InputAction.CallbackContext cc) {
+            if (cc.started) ExecuteAbility(3);
+        }
+        
+        #endregion
 
         public void AddPower(IPower power) {
-            if (_powers.Count == 4) return;
+            for (int i = 0; i < 4; i++) {
+                //??=
+                if (_powers[i] == null) {
+                    _powers[i] = power;
+                }
+            }
+        }
+
+        private void ExecuteAbility(int index) {
+            if (_powers[index] == null) return;
+            if (_cooldowns[index] < _powers[index].cooldown()) return;
             
-            _powers.Add(power);
+            _powers[index].OnUse(gameObject);
+            _cooldowns[index] = 0f;
         }
     }
 

@@ -1,8 +1,10 @@
-﻿namespace Interfaces {
+﻿using UnityEngine;
+
+namespace Interfaces {
     public interface IPower {
-        public void OnUse();
-        public string name { get; set; }
-        public float cooldown { get; set; }
-        public string description { get; set; }
+        public void OnUse(GameObject user);
+        public string name();
+        public float cooldown();
+        public string description();
     }
 }
