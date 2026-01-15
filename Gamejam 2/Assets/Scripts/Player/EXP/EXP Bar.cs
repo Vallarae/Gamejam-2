@@ -2,6 +2,7 @@ using Player.Controller;
 using TMPro;
 using UnityEngine;
 
+//V was here :D
 public class EXPBar : MonoBehaviour {
 
     public float maxEXP;

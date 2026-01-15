@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
 using Interfaces;
 using Powers.BambooSpikePower;
+using Powers.FireballPower;
+using Powers.TornadoPower;
+using Powers.WavePower;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,7 +14,7 @@ namespace Player.Controller {
 
         public List<PowerUIObject> uiObjects;
         
-        [SerializeField] private IPower[] _powers;
+        private IPower[] _powers;
         [SerializeField] private float[] _cooldowns;
 
         private void Start() {
@@ -19,16 +22,22 @@ namespace Player.Controller {
             _cooldowns = new float[4];
             
             BambooSpikePowerScript bambooScript = gameObject.AddComponent<BambooSpikePowerScript>();
-            
-            AddPower(bambooScript);
+            FireballPowerScript fireScript = gameObject.AddComponent<FireballPowerScript>();
+            TornadoPowerScript tornadoScript = gameObject.AddComponent<TornadoPowerScript>();
+            WavePowerScript waveScript = gameObject.AddComponent<WavePowerScript>();
             
             for (int i = 0; i < 4; i++) {
                 _cooldowns[i] = 0f;
             }
             
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 4; i++) {
                 _powers[i] = null;
             }
+            
+            AddPower(bambooScript);
+            AddPower(fireScript);
+            AddPower(tornadoScript);
+            AddPower(waveScript);
         }
         
         private void Update() {
@@ -76,9 +85,9 @@ namespace Player.Controller {
 
         public void AddPower(IPower power) {
             for (int i = 0; i < 4; i++) {
-                //??=
                 if (_powers[i] == null) {
                     _powers[i] = power;
+                    return;
                 }
             }
         }
