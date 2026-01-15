@@ -10,6 +10,9 @@ namespace Game_Systems {
         public List<Transform> spawnPositions = new List<Transform>();
         public Vector3 spawnOffset;
 
+        private int _minimalEnemies;
+        private int _maximinEnemies; //I can't spell ;-;
+        
         private double _gameTime;
         private int _currentEnemyLevel;
         
@@ -28,7 +31,7 @@ namespace Game_Systems {
 
         private void SpawnLogic() {
             if (Random.Range(0, 20) > 15) {
-                int spawnAmount = Random.Range(1, 15);
+                int spawnAmount = Random.Range(_minimalEnemies, _maximinEnemies);
 
                 for (int i = 0; i < spawnAmount; i++) {
                     SpawnEnemy();
@@ -40,6 +43,8 @@ namespace Game_Systems {
             _gameTime += Time.deltaTime;
 
             _currentEnemyLevel = 1 + (int) (_gameTime / 100); //increases the level every 100 seconds
+            _minimalEnemies = 1 + (int)(_gameTime / 100);
+            _maximinEnemies = 1 + (int)(_gameTime / 100);
         }
 
         private void SpawnEnemy() {
@@ -52,7 +57,7 @@ namespace Game_Systems {
         }
 
         private GameObject GetEnemy() {
-            return enemies[Random.Range(0, spawnPositions.Count - 1)];
+            return enemies[Random.Range(0, enemies.Count - 1)];
         }
 
         private Transform GetSpawnPosition() {

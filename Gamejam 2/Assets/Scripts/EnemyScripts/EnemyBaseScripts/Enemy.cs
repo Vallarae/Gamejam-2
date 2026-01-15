@@ -1,8 +1,8 @@
 ﻿using Interfaces;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.VFX;
 
+//V was here :D
 namespace EnemyScripts.EnemyBaseScripts {
     [RequireComponent(typeof(NavMeshAgent))]
     public abstract class Enemy : MonoBehaviour, IDamageable {
