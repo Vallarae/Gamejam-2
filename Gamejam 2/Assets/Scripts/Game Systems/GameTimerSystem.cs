@@ -42,9 +42,9 @@ namespace Game_Systems {
         private void Update() {
             _gameTime += Time.deltaTime;
 
-            _currentEnemyLevel = 1 + (int) (_gameTime / 100); //increases the level every 100 seconds
-            _minimalEnemies = 1 + (int)(_gameTime / 100);
-            _maximinEnemies = 15 + (int)(_gameTime / 100);
+            _currentEnemyLevel = 1 + (int) (_gameTime / 15); //increases the level every 15 seconds
+            _minimalEnemies = 1 + (int)(_gameTime / 15);
+            _maximinEnemies = 15 + (int)(_gameTime / 15);
         }
 
         private void SpawnEnemy() {

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Interfaces;
 using Powers.BambooSpikePower;
 using Powers.FireballPower;
@@ -17,14 +18,23 @@ namespace Player.Controller {
         private IPower[] _powers;
         [SerializeField] private float[] _cooldowns;
 
+        private EXPBar _expBar;
+
+        private BambooSpikePowerScript _bambooScript;
+        private FireballPowerScript _fireScript;
+        private TornadoPowerScript _tornadoScript;
+        private WavePowerScript _waveScript;
+        
         private void Start() {
             _powers = new IPower[4];
             _cooldowns = new float[4];
             
-            BambooSpikePowerScript bambooScript = gameObject.AddComponent<BambooSpikePowerScript>();
-            FireballPowerScript fireScript = gameObject.AddComponent<FireballPowerScript>();
-            TornadoPowerScript tornadoScript = gameObject.AddComponent<TornadoPowerScript>();
-            WavePowerScript waveScript = gameObject.AddComponent<WavePowerScript>();
+            _bambooScript = gameObject.AddComponent<BambooSpikePowerScript>();
+            _fireScript = gameObject.AddComponent<FireballPowerScript>();
+            _tornadoScript = gameObject.AddComponent<TornadoPowerScript>();
+            _waveScript = gameObject.AddComponent<WavePowerScript>();
+            
+            _expBar = GetComponent<EXPBar>();
             
             for (int i = 0; i < 4; i++) {
                 _cooldowns[i] = 0f;
@@ -33,11 +43,6 @@ namespace Player.Controller {
             for (int i = 0; i < 4; i++) {
                 _powers[i] = null;
             }
-            
-            AddPower(bambooScript);
-            AddPower(fireScript);
-            AddPower(tornadoScript);
-            AddPower(waveScript);
         }
         
         private void Update() {
@@ -51,6 +56,10 @@ namespace Player.Controller {
             foreach (PowerUIObject uiObject in uiObjects) {
                 if (_powers[i] == null) {
                     i++;
+
+                    uiObject.powerNameText.text = "";
+                    uiObject.powerCooldownText.text = "";
+                    
                     continue;
                 }
                 
@@ -60,6 +69,18 @@ namespace Player.Controller {
                 uiObject.powerCooldownText.text = remainingTime > 0 ? newRemainingTime.ToString() : "Ready!";
                 
                 i++;
+            }
+
+            if (_expBar.playerLvl == 10) {
+                if (!_powers.Contains(_fireScript)) {
+                    AddPower(_fireScript);
+                }
+            }
+
+            if (_expBar.playerLvl == 17) {
+                if (!_powers.Contains(_waveScript)) {
+                    AddPower(_waveScript);
+                }
             }
         }
         

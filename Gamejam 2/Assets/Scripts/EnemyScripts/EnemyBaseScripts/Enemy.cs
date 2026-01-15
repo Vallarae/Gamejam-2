@@ -51,6 +51,10 @@ namespace EnemyScripts.EnemyBaseScripts {
             Gizmos.color = Color.red;
             
             Gizmos.DrawWireSphere(transform.position, hitRange);
+            
+            Gizmos.color = Color.yellow;
+            
+            Gizmos.DrawWireSphere(transform.position, detectionRange);
         }
         
         private void Awake() {
@@ -91,7 +95,7 @@ namespace EnemyScripts.EnemyBaseScripts {
                 
                 expBar.AddXP(enemyXp);
                 
-                if (chance > 50 ) {
+                if (chance > 90 ) {
                     Instantiate(healDrop, transform.position, Quaternion.identity);
                 }
                 Destroy(gameObject);

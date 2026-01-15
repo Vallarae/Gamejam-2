@@ -53,6 +53,7 @@ namespace Player.Controller {
             foreach (Collider c in colliders) {
                 IDamageable damageable = c.GetComponent<IDamageable>();
                 if (ReferenceEquals(damageable, null)) continue;
+                if (c.gameObject.CompareTag("Player")) continue;
                 
                 damageable.Damage(damage);
             }
