@@ -1,4 +1,5 @@
-﻿namespace Interfaces {
+﻿//V was here :D
+namespace Interfaces {
     public interface IDamageable {
         public void Damage(int amount);
     }

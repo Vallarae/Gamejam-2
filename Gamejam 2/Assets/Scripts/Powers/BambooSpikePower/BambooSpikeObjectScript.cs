@@ -1,8 +1,8 @@
-﻿using System;
-using Interfaces;
+﻿using Interfaces;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+//V was here :D
 namespace Powers.BambooSpikePower {
     public class BambooSpikeObjectScript : MonoBehaviour {
         public float riseSpeed;
