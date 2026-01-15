@@ -24,7 +24,7 @@ namespace Powers.BambooSpikePower {
             transform.rotation = rotation;
                             
             newPosition = transform.position + transform.up;
-            transform.position -= transform.up * 5;
+            transform.position -= transform.up * 13;
             startPosition = transform.position;
         }
 
@@ -51,6 +51,7 @@ namespace Powers.BambooSpikePower {
             if (ReferenceEquals(otherObject, owner)) return;
             
             damageable.Damage(spikeDamage);
+            DestroySelf();
         }
 
         public void SetOwner(GameObject owner) {

@@ -1,8 +1,10 @@
+using Interfaces;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class PlayerHealth : MonoBehaviour {
+//V was here :D
+public class PlayerHealth : MonoBehaviour, IDamageable {
 
     public float maxHealth = 20;
     public float playerHealth;
@@ -26,6 +28,9 @@ public class PlayerHealth : MonoBehaviour {
     }
 
     private void UpdateHealthBar() {
+        if (playerHealth > maxHealth) playerHealth = maxHealth;
+        
+        
         if (playerHealth <= 0) {
             SceneManager.LoadScene(2);
         }

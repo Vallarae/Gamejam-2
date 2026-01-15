@@ -44,7 +44,7 @@ namespace Game_Systems {
 
             _currentEnemyLevel = 1 + (int) (_gameTime / 100); //increases the level every 100 seconds
             _minimalEnemies = 1 + (int)(_gameTime / 100);
-            _maximinEnemies = 1 + (int)(_gameTime / 100);
+            _maximinEnemies = 15 + (int)(_gameTime / 100);
         }
 
         private void SpawnEnemy() {
@@ -54,6 +54,7 @@ namespace Game_Systems {
             Enemy enemyScript = Instantiate(enemy, position.position, Quaternion.identity).GetComponent<Enemy>();
 
             enemyScript.level = _currentEnemyLevel;
+            enemyScript.UpdateStats();
         }
 
         private GameObject GetEnemy() {

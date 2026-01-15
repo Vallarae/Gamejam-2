@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c85008accd5745aa80abc79986e08f02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: 50
+  level: 1
   name: 
   health: 5
   hitRange: 3
